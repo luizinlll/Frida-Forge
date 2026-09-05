@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Frida-Forge launcher — ensures brew's OpenJDK is on PATH, then runs the tool.
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+for j in /usr/local/opt/openjdk/bin /opt/homebrew/opt/openjdk/bin; do
+  [ -d "$j" ] && case ":$PATH:" in *":$j:"*) ;; *) PATH="$j:$PATH";; esac
+done
+export PATH
+exec python3 "$DIR/frida_forge/forge.py" "$@"

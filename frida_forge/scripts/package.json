@@ -1,0 +1,13 @@
+{
+  "name": "frida-forge-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "frida-compile intercept.js -o _agent.js"
+  },
+  "dependencies": {
+    "frida-compile": "^19.0.5",
+    "frida-java-bridge": "^7.0.13"
+  }
+}
