@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Frida-Forge logo">
+  <defs>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15171f"/><stop offset="1" stop-color="#0b0d12"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fcd34d"/><stop offset="0.45" stop-color="#f97316"/><stop offset="1" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff7ed"/><stop offset="0.5" stop-color="#fbbf24"/><stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+    <radialGradient id="ember" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#f97316" stop-opacity="0.55"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- badge -->
+  <rect x="36" y="36" width="440" height="440" rx="104" fill="url(#badge)" stroke="#2a2f3b" stroke-width="3"/>
+  <rect x="36" y="36" width="440" height="440" rx="104" fill="none" stroke="#f9731622" stroke-width="2"/>
+
+  <!-- ember glow -->
+  <circle cx="256" cy="268" r="168" fill="url(#ember)"/>
+
+  <!-- sparks -->
+  <g fill="url(#hot)">
+    <circle cx="316" cy="150" r="9"/>
+    <circle cx="352" cy="186" r="6"/>
+    <circle cx="300" cy="120" r="5"/>
+  </g>
+
+  <!-- anvil -->
+  <g>
+    <!-- body (waist + flared foot), drawn first so the top plate overlaps -->
+    <path d="M206 236
+             L306 236
+             C318 236 318 252 300 258
+             C280 266 280 292 300 300
+             L188 300
+             C208 292 208 266 188 258
+             C170 252 170 236 182 236 Z" fill="url(#metal)"/>
+    <!-- foot -->
+    <rect x="170" y="300" width="172" height="26" rx="8" fill="url(#metal)"/>
+    <rect x="196" y="326" width="120" height="20" rx="7" fill="#9a3412"/>
+
+    <!-- top striking face + horn -->
+    <path d="M116 231
+             C136 224 148 215 162 207
+             L366 207
+             L366 234
+             L150 234 Z" fill="url(#metal)"/>
+    <!-- hot top edge on the face -->
+    <rect x="162" y="203" width="204" height="12" rx="6" fill="url(#hot)"/>
+  </g>
+</svg>
