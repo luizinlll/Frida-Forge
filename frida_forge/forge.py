@@ -133,10 +133,16 @@ def which(name):
 def doctor():
     step("Environment check")
     all_ok = True
-    for tool, hint in [("adb", "brew install --cask android-platform-tools"),
-                       ("apktool", "brew install apktool"),
-                       ("java", "brew install openjdk"),
-                       ("node", "brew install node")]:
+    # Install hints adapt to the OS (macOS/Homebrew vs. Linux/apt).
+    _mac = sys.platform == "darwin"
+    hints = {
+        "adb":     "brew install --cask android-platform-tools" if _mac else "sudo apt install android-tools-adb  (ou: pacman -S android-tools)",
+        "apktool": "brew install apktool"                       if _mac else "sudo apt install apktool",
+        "java":    "brew install openjdk"                       if _mac else "sudo apt install default-jdk",
+        "node":    "brew install node"                          if _mac else "sudo apt install nodejs npm",
+    }
+    for tool in ("adb", "apktool", "java", "node"):
+        hint = hints[tool]
         path = which(tool)
         if path:
             ok(f"{tool:8s} -> {path}")
@@ -735,7 +741,24 @@ def install_apks(serial, apks: list[Path]):
 
 
 def host_lan_ip():
-    """Best-effort LAN IP of this Mac (for off-cable / WiFi interception)."""
+    """Best-effort LAN IP of this host (for off-cable / WiFi interception).
+
+    Works on macOS and Linux. Primary method is portable: ask the OS which
+    local address it would use to reach the internet (no packets are sent).
+    Falls back to `ipconfig getifaddr` (macOS) and `hostname -I` (Linux).
+    """
+    import socket
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        if ip and not ip.startswith("127."):
+            return ip
+    except Exception:
+        pass
+    finally:
+        s.close()
+    # macOS fallback (no-op on Linux: `ipconfig` isn't present / fails fast).
     for iface in ("en0", "en1", "en2", "en3"):
         try:
             r = run(["ipconfig", "getifaddr", iface], check=False, quiet=True)
@@ -744,15 +767,15 @@ def host_lan_ip():
                 return ip
         except Exception:
             pass
-    import socket
-    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    # Linux fallback (macOS `hostname` has no -I, so this just fails there).
     try:
-        s.connect(("8.8.8.8", 80))
-        return s.getsockname()[0]
+        r = run(["hostname", "-I"], check=False, quiet=True)
+        for tok in r.stdout.split():
+            if tok and not tok.startswith("127."):
+                return tok
     except Exception:
-        return None
-    finally:
-        s.close()
+        pass
+    return None
 
 
 def setup_reverse(serial, port):

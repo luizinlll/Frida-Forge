@@ -41,16 +41,39 @@ ponte do proxy por USB com `adb reverse`.
 
 ## Requisitos
 
-- `adb` (android-platform-tools) — `brew install --cask android-platform-tools`
-- `apktool` — `brew install apktool`
-- Java (OpenJDK) — vem com o apktool
-- `node`/`npm` — `brew install node` (para o `frida-compile`)
-- `uber-apk-signer.jar` (já em `frida_forge/vendor/`)
+Funciona em **macOS e Linux**. Dependências:
+
+- `adb` (android-platform-tools)
+- `apktool`
+- Java (OpenJDK) — já vem com o `apktool`
+- `node` / `npm` (para o `frida-compile`)
+- `uber-apk-signer.jar` (já incluso em `frida_forge/vendor/`)
 - `frida-compile` + `frida-java-bridge` — `cd frida_forge/scripts && npm install`
 - frida-gadget (baixado sob demanda para a ABI do aparelho, cacheado em
   `frida_forge/vendor/gadget/`)
 
-Rode `./frida-forge doctor` para checar tudo de uma vez.
+**macOS** (Homebrew):
+
+```bash
+brew install --cask android-platform-tools
+brew install apktool node          # apktool já traz o OpenJDK
+```
+
+**Linux** (Debian/Ubuntu):
+
+```bash
+sudo apt install android-tools-adb apktool default-jdk nodejs npm
+# Arch: sudo pacman -S android-tools apktool jdk-openjdk nodejs npm
+```
+
+Depois, em qualquer um dos dois:
+
+```bash
+cd frida_forge/scripts && npm install   # frida-compile + frida-java-bridge
+```
+
+Rode `./frida-forge doctor` para checar tudo de uma vez (as dicas de instalação
+se ajustam ao seu sistema).
 
 ## Uso
 
