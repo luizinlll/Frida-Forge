@@ -1,14 +1,18 @@
-# Frida-Forge
+<div align="center">
 
-> Intercepta o tráfego HTTPS de apps Android **sem root** e **sem instalar CA** —
-> repackaging de APK com frida-gadget + bypass de TLS pinning, pronto pro seu proxy.
+<img src=".github/banner.svg" alt="Frida-Forge" width="100%">
 
-Intercepta o tráfego HTTPS de um app Android **já instalado**, **sem root** e
-**sem instalar certificado de CA** no aparelho.
+<p>
+  <img src="https://img.shields.io/badge/platform-Android-3ddc84?style=flat-square&logo=android&logoColor=white" alt="Android">
+  <img src="https://img.shields.io/badge/no_root-✓-f59e0b?style=flat-square" alt="no root">
+  <img src="https://img.shields.io/badge/no_CA-✓-f59e0b?style=flat-square" alt="no CA">
+  <img src="https://img.shields.io/badge/frida-17.16.4-ef4444?style=flat-square" alt="frida">
+  <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT">
+</p>
 
-> ⚠️ **Uso autorizado apenas.** Use somente em apps e dispositivos que você tem
-> permissão explícita para testar. Interceptar tráfego de terceiros sem
-> autorização é ilegal.
+**Intercepta o tráfego HTTPS de um app Android já instalado — sem root e sem instalar CA no aparelho.**
+
+</div>
 
 Ela repackageia o APK do app com um **frida-gadget** embutido + um script que:
 
@@ -18,6 +22,22 @@ Ela repackageia o APK do app com um **frida-gadget** embutido + um script que:
 
 Depois realinha, re-assina e reinstala todos os APKs (inclusive splits) e faz a
 ponte do proxy por USB com `adb reverse`.
+
+> ⚠️ **Uso autorizado apenas.** Use somente em apps e dispositivos que você tem
+> permissão explícita para testar. Interceptar tráfego de terceiros sem
+> autorização é ilegal (no Brasil, Lei 12.737/2012 e LGPD).
+
+## Como funciona
+
+<div align="center">
+  <img src=".github/how-it-works.svg" alt="Pipeline do Frida-Forge: build no Mac + runtime dentro do app" width="100%">
+</div>
+
+## Vantagens
+
+<div align="center">
+  <img src=".github/advantages.svg" alt="Frida-Forge vs. o jeito tradicional" width="100%">
+</div>
 
 ## Requisitos
 

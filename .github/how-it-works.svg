@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="Como o Frida-Forge funciona">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0d12"/><stop offset="1" stop-color="#10131b"/>
+    </linearGradient>
+    <linearGradient id="fire" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f97316"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <style>
+    .t{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .s{font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+    .ti{fill:#f8fafc;font-weight:700}
+    .sub{fill:#9aa5b0}
+    .num{fill:#f97316;font-weight:700}
+    .lane{fill:#60a5fa;font-weight:700;letter-spacing:2px}
+  </style>
+
+  <!-- ===================== BUILD LANE ===================== -->
+  <text x="40" y="44" class="s lane" font-size="15">① BUILD — no seu Mac</text>
+
+  <!-- 6 cards -->
+  <g>
+    <!-- card template: rect + number + title + subtitle -->
+    <!-- 1 -->
+    <g transform="translate(40,64)">
+      <rect width="160" height="118" rx="12" fill="#161a24" stroke="#2b3443"/>
+      <text x="14" y="30" class="t num" font-size="20">1</text>
+      <text x="14" y="62" class="s ti" font-size="15">adb pull</text>
+      <text x="14" y="84" class="s sub" font-size="12">puxa o(s) APK(s)</text>
+      <text x="14" y="101" class="s sub" font-size="12">do app (base+splits)</text>
+    </g>
+    <!-- 2 -->
+    <g transform="translate(232,64)">
+      <rect width="160" height="118" rx="12" fill="#161a24" stroke="#2b3443"/>
+      <text x="14" y="30" class="t num" font-size="20">2</text>
+      <text x="14" y="62" class="s ti" font-size="15">apktool decode</text>
+      <text x="14" y="84" class="s sub" font-size="12">desmonta a base:</text>
+      <text x="14" y="101" class="s sub" font-size="12">smali + manifesto</text>
+    </g>
+    <!-- 3 -->
+    <g transform="translate(424,64)">
+      <rect width="160" height="118" rx="12" fill="#161a24" stroke="#2b3443"/>
+      <text x="14" y="30" class="t num" font-size="20">3</text>
+      <text x="14" y="62" class="s ti" font-size="15">compila o agent</text>
+      <text x="14" y="84" class="s sub" font-size="12">frida-compile +</text>
+      <text x="14" y="101" class="s sub" font-size="12">frida-java-bridge</text>
+    </g>
+    <!-- 4 -->
+    <g transform="translate(616,64)">
+      <rect width="160" height="118" rx="12" fill="#161a24" stroke="#f97316"/>
+      <text x="14" y="30" class="t num" font-size="20">4</text>
+      <text x="14" y="62" class="s ti" font-size="15">injeta</text>
+      <text x="14" y="84" class="s sub" font-size="12">loadLibrary no</text>
+      <text x="14" y="101" class="s sub" font-size="12">&lt;clinit&gt; + gadget</text>
+    </g>
+    <!-- 5 -->
+    <g transform="translate(808,64)">
+      <rect width="160" height="118" rx="12" fill="#161a24" stroke="#2b3443"/>
+      <text x="14" y="30" class="t num" font-size="20">5</text>
+      <text x="14" y="62" class="s ti" font-size="15">build + assina</text>
+      <text x="14" y="84" class="s sub" font-size="12">apktool b +</text>
+      <text x="14" y="101" class="s sub" font-size="12">uber-apk-signer</text>
+    </g>
+    <!-- 6 -->
+    <g transform="translate(1000,64)">
+      <rect width="160" height="118" rx="12" fill="#161a24" stroke="#2b3443"/>
+      <text x="14" y="30" class="t num" font-size="20">6</text>
+      <text x="14" y="62" class="s ti" font-size="15">install-multiple</text>
+      <text x="14" y="84" class="s sub" font-size="12">reinstala o set</text>
+      <text x="14" y="101" class="s sub" font-size="12">no dispositivo</text>
+    </g>
+    <!-- arrows between cards -->
+    <g stroke="#f97316" stroke-width="2.5" marker-end="url(#arr)">
+      <line x1="202" y1="123" x2="228" y2="123"/>
+      <line x1="394" y1="123" x2="420" y2="123"/>
+      <line x1="586" y1="123" x2="612" y2="123"/>
+      <line x1="778" y1="123" x2="804" y2="123"/>
+      <line x1="970" y1="123" x2="996" y2="123"/>
+    </g>
+  </g>
+
+  <!-- retry note -->
+  <text x="40" y="206" class="s sub" font-size="12">↻ tudo num loop de retry: numa falha reconhecida (assinatura, manifesto malformado, smali…) aplica uma correção dirigida e tenta de novo; se tudo falhar, reinstala o app original.</text>
+
+  <!-- connector build -> runtime -->
+  <path d="M1080 182 C 1080 232, 600 232, 600 292" fill="none" stroke="#f97316" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- ===================== RUNTIME LANE ===================== -->
+  <text x="40" y="282" class="s lane" font-size="15">② RUNTIME — dentro do app, sem root e sem CA</text>
+
+  <rect x="40" y="298" width="1120" height="274" rx="14" fill="#0e1118" stroke="#2b3443"/>
+
+  <!-- phone -->
+  <g transform="translate(70,320)">
+    <rect width="150" height="230" rx="18" fill="#161a24" stroke="#3a4454" stroke-width="2"/>
+    <rect x="12" y="24" width="126" height="182" rx="6" fill="#0b0d12"/>
+    <circle cx="75" cy="218" r="6" fill="#3a4454"/>
+    <text x="75" y="14" text-anchor="middle" class="s sub" font-size="10">app-alvo</text>
+    <text x="75" y="60" text-anchor="middle" class="t" font-size="11" fill="#fbbf24">gadget</text>
+    <text x="75" y="76" text-anchor="middle" class="t" font-size="10" fill="#9aa5b0">@ &lt;clinit&gt;</text>
+    <text x="75" y="104" text-anchor="middle" class="s sub" font-size="10">carrega antes</text>
+    <text x="75" y="118" text-anchor="middle" class="s sub" font-size="10">de qq Activity</text>
+    <line x1="24" y1="134" x2="126" y2="134" stroke="#2b3443"/>
+    <text x="75" y="156" text-anchor="middle" class="t" font-size="11" fill="#f97316">roda o</text>
+    <text x="75" y="170" text-anchor="middle" class="t" font-size="11" fill="#f97316">agent.js</text>
+  </g>
+
+  <!-- arrow phone -> hooks -->
+  <line x1="228" y1="435" x2="262" y2="435" stroke="#f97316" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- hooks list -->
+  <g transform="translate(270,318)">
+    <text x="0" y="12" class="s ti" font-size="14">O agent desarma a validação de TLS:</text>
+    <g font-size="12.5">
+      <g transform="translate(0,28)">
+        <rect width="560" height="40" rx="8" fill="#161a24" stroke="#2b3443"/>
+        <text x="14" y="18" class="t" fill="#fbbf24">System proxy</text>
+        <text x="14" y="34" class="s sub">http(s).proxyHost/Port → aponta o app para o seu proxy</text>
+      </g>
+      <g transform="translate(0,76)">
+        <rect width="560" height="40" rx="8" fill="#161a24" stroke="#f97316"/>
+        <text x="14" y="18" class="t" fill="#fbbf24">Conscrypt TrustManagerImpl</text>
+        <text x="14" y="34" class="s sub">no-op do validador padrão do Android moderno</text>
+      </g>
+      <g transform="translate(0,124)">
+        <rect width="560" height="40" rx="8" fill="#161a24" stroke="#2b3443"/>
+        <text x="14" y="18" class="t" fill="#fbbf24">trust-all + hostname verifier</text>
+        <text x="14" y="34" class="s sub">SSLContext/HostnameVerifier permissivos</text>
+      </g>
+      <g transform="translate(0,172)">
+        <rect width="560" height="40" rx="8" fill="#161a24" stroke="#2b3443"/>
+        <text x="14" y="18" class="t" fill="#fbbf24">OkHttp CertificatePinner</text>
+        <text x="14" y="34" class="s sub">.check() anulado (pinning do OkHttp)</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- result arrow -> caido -->
+  <g transform="translate(862,318)">
+    <line x1="-8" y1="117" x2="30" y2="117" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arr)"/>
+    <g transform="translate(34,40)">
+      <rect width="196" height="154" rx="12" fill="#0f1a12" stroke="#22c55e"/>
+      <text x="98" y="34" text-anchor="middle" class="s ti" font-size="15">Caido</text>
+      <text x="98" y="54" text-anchor="middle" class="s sub" font-size="11">(seu proxy, :8080)</text>
+      <line x1="18" y1="70" x2="178" y2="70" stroke="#1f3a28"/>
+      <text x="98" y="94" text-anchor="middle" class="s" font-size="12" fill="#22c55e">HTTPS decriptado ✓</text>
+      <text x="98" y="118" text-anchor="middle" class="s sub" font-size="11">cert do proxy aceito</text>
+      <text x="98" y="134" text-anchor="middle" class="s" font-size="11" fill="#fbbf24">SEM CA instalada</text>
+    </g>
+  </g>
+
+  <!-- bridge note -->
+  <text x="60" y="560" class="s sub" font-size="11">Ponte do tráfego: <tspan fill="#cbd5e1" class="t">adb reverse tcp:8080</tspan> pela USB (padrão/cabo)  •  ou IP do Mac na mesma WiFi com <tspan fill="#cbd5e1" class="t">--wifi</tspan></text>
+</svg>

@@ -5,3 +5,7 @@ __pycache__/
 node_modules/
 work/
 *.log
+
+# frida-compile build artifacts (regenerated on every run by forge.py)
+frida_forge/scripts/_agent.js
+frida_forge/scripts/_build_src.js

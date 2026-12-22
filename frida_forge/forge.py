@@ -176,6 +176,14 @@ def require_device(serial=None):
         raise ForgeError("unauthorized",
             "Dispositivo conectado mas NAO autorizado.\n"
             "    Desbloqueie o celular e toque OK em 'Permitir depuracao USB'.")
+    if not online:
+        # Devices are present but none are in the 'device' state (e.g. offline,
+        # 'no permissions', recovery, sideload). Report it cleanly instead of
+        # crashing with IndexError on online[0] below.
+        raise ForgeError("no-device",
+            "Dispositivo(s) detectado(s) mas nenhum pronto: " +
+            ", ".join(f"{s} ({st})" for s, st in devices) + ".\n"
+            "    Reconecte o cabo, troque o modo USB e aceite a depuracao.")
     if serial:
         if any(s == serial for s, _ in online):
             return serial
@@ -385,16 +393,21 @@ def application_class(decoded: Path):
     return name
 
 
-def find_inject_target(decoded: Path):
+def find_inject_target(decoded: Path, avoid_application=False):
     """Pick the earliest class whose static init we can hook.
 
     Prefer the custom Application (loaded before any Activity, so our proxy /
     unpinning hooks are in place before the app's HTTP stack initialises).
     Fall back to the LAUNCHER activity.
+
+    `avoid_application` skips the Application class entirely and targets the
+    LAUNCHER activity instead; the retry loop sets it after a smali-injection
+    failure so the next attempt actually tries a different class.
     """
-    appcls = application_class(decoded)
-    if appcls and smali_path_for(decoded, appcls) is not None:
-        return appcls
+    if not avoid_application:
+        appcls = application_class(decoded)
+        if appcls and smali_path_for(decoded, appcls) is not None:
+            return appcls
     return find_launcher_activity(decoded)
 
 
@@ -817,7 +830,7 @@ def obtain_apks(serial, package, workdir: Path, source_apk=None):
 
 
 def build_and_install(serial, package, abi, proxy_host, proxy_port,
-                      workdir: Path, fixes: dict, apks):
+                      workdir: Path, fixes: dict, apks, state: dict):
     base = base_apk(apks)
 
     decoded = workdir / "decoded"
@@ -834,7 +847,8 @@ def build_and_install(serial, package, abi, proxy_host, proxy_port,
     gadget_so = ensure_gadget(abi)
     place_gadget(decoded, abi, gadget_so, agent)
 
-    klass = fixes.get("force_klass") or find_inject_target(decoded)
+    klass = fixes.get("force_klass") or find_inject_target(
+        decoded, avoid_application=fixes.get("avoid_application", False))
     inject_loadlibrary(decoded, klass)
     neutralize_pairip(decoded)
 
@@ -855,6 +869,9 @@ def build_and_install(serial, package, abi, proxy_host, proxy_port,
     sign_apks(final_set)
 
     step("Instalando no dispositivo")
+    # From here on the original app is gone from the device; if a later attempt
+    # fails we must put it back (see restore_original in run_pipeline).
+    state["app_removed"] = True
     uninstall(serial, package)
     install_apks(serial, final_set)
 
@@ -894,12 +911,13 @@ def run_pipeline(args):
     apks = obtain_apks(serial, package, workdir, source_apk=args.apk)
 
     fixes = {}
+    state = {}  # cross-attempt pipeline state (e.g. whether the app was removed)
     last = None
     for attempt in range(1, args.attempts + 1):
         step(f"Tentativa {attempt}/{args.attempts}  ->  {package}")
         try:
             build_and_install(serial, package, abi, proxy_host, proxy_port,
-                              workdir, fixes, apks)
+                              workdir, fixes, apks, state)
             last = None
             break
         except ForgeError as e:
@@ -926,8 +944,8 @@ def run_pipeline(args):
                 warn("build falhou -> limpando framework do apktool e re-tentando")
                 run(["apktool", "empty-framework-dir", "--force"], check=False)
             elif e.kind == "smali":
-                warn("injecao smali falhou -> tentando estrategia <clinit>")
-                fixes["clinit_only"] = True
+                warn("injecao smali falhou -> tentando a activity LAUNCHER")
+                fixes["avoid_application"] = True
             elif e.kind in ("no-device", "unauthorized"):
                 # device problems: wait and re-detect
                 time.sleep(3)
@@ -938,9 +956,10 @@ def run_pipeline(args):
             time.sleep(2)
 
     if last is not None:
-        # Every attempt failed; the original was uninstalled before install.
-        # Put the user's app back.
-        if not args.apk:
+        # Every attempt failed. Only restore if we actually removed the app
+        # (install phase reached); failures before that left it untouched, so
+        # reinstalling would needlessly disturb a working app.
+        if not args.apk and state.get("app_removed"):
             restore_original(serial, package, apks)
         raise last
 
