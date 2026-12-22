@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src=".github/logo.svg" alt="Frida-Forge" width="128">
-
 <img src=".github/banner.svg" alt="Frida-Forge" width="100%">
 
 <p>

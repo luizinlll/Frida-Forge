@@ -1,49 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Frida-Forge">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b0d12"/>
-      <stop offset="0.6" stop-color="#141019"/>
-      <stop offset="1" stop-color="#241208"/>
+    <linearGradient id="bgb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0d12"/><stop offset="0.6" stop-color="#141019"/><stop offset="1" stop-color="#241208"/>
     </linearGradient>
     <linearGradient id="fire" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#f59e0b"/>
-      <stop offset="0.5" stop-color="#f97316"/>
-      <stop offset="1" stop-color="#ef4444"/>
+      <stop offset="0" stop-color="#f59e0b"/><stop offset="0.5" stop-color="#f97316"/><stop offset="1" stop-color="#ef4444"/>
     </linearGradient>
-    <radialGradient id="ember" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#f97316" stop-opacity="0.6"/>
-      <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+    <!-- logo gradients (prefixed to avoid id clashes) -->
+    <linearGradient id="lg_badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15171f"/><stop offset="1" stop-color="#0b0d12"/>
+    </linearGradient>
+    <linearGradient id="lg_metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fcd34d"/><stop offset="0.45" stop-color="#f97316"/><stop offset="1" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="lg_hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff7ed"/><stop offset="0.5" stop-color="#fbbf24"/><stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+    <radialGradient id="lg_ember" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#f97316" stop-opacity="0.55"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
-  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="url(#bgb)"/>
 
-  <!-- forge glow on the right -->
-  <circle cx="930" cy="150" r="150" fill="url(#ember)"/>
-
-  <!-- anvil + sparks -->
-  <g transform="translate(860,92)">
-    <!-- sparks -->
-    <g fill="url(#fire)">
-      <circle cx="70" cy="-6" r="4"/><circle cx="92" cy="14" r="3"/>
-      <circle cx="54" cy="-20" r="3"/><circle cx="110" cy="-2" r="2.5"/>
-      <circle cx="80" cy="28" r="2.5"/>
+  <!-- ===== LOGO (badge anvil), inlined + scaled, on the left ===== -->
+  <g transform="translate(48,42) scale(0.42)">
+    <rect x="36" y="36" width="440" height="440" rx="104" fill="url(#lg_badge)" stroke="#2a2f3b" stroke-width="3"/>
+    <rect x="36" y="36" width="440" height="440" rx="104" fill="none" stroke="#f9731622" stroke-width="2"/>
+    <circle cx="256" cy="268" r="168" fill="url(#lg_ember)"/>
+    <g fill="url(#lg_hot)">
+      <circle cx="316" cy="150" r="9"/><circle cx="352" cy="186" r="6"/><circle cx="300" cy="120" r="5"/>
     </g>
-    <!-- anvil -->
-    <g fill="#e5e7eb">
-      <path d="M8 46 h104 v16 h-20 l-6 12 h-52 l-6 -12 h-20 z"/>
-      <path d="M44 62 h32 v22 h-32 z"/>
-      <path d="M30 84 h60 v12 h-60 z"/>
-    </g>
-    <!-- glowing bar on anvil -->
-    <rect x="18" y="40" width="86" height="8" rx="4" fill="url(#fire)"/>
+    <path d="M206 236 L306 236 C318 236 318 252 300 258 C280 266 280 292 300 300 L188 300 C208 292 208 266 188 258 C170 252 170 236 182 236 Z" fill="url(#lg_metal)"/>
+    <rect x="170" y="300" width="172" height="26" rx="8" fill="url(#lg_metal)"/>
+    <rect x="196" y="326" width="120" height="20" rx="7" fill="#9a3412"/>
+    <path d="M116 231 C136 224 148 215 162 207 L366 207 L366 234 L150 234 Z" fill="url(#lg_metal)"/>
+    <rect x="162" y="203" width="204" height="12" rx="6" fill="url(#lg_hot)"/>
   </g>
 
-  <!-- wordmark -->
-  <g transform="translate(80,120)">
-    <text x="0" y="0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="66" font-weight="700" fill="#f8fafc">Frida<tspan fill="url(#fire)">-Forge</tspan></text>
-    <text x="3" y="44" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="23" font-weight="600" fill="#9aa5b0">Intercepta HTTPS de apps Android — <tspan fill="#fbbf24">sem root</tspan>, <tspan fill="#fbbf24">sem instalar CA</tspan></text>
-    <g transform="translate(3,80)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">
+  <!-- ===== wordmark + subtitle + chips ===== -->
+  <g transform="translate(278,118)">
+    <text x="0" y="0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="62" font-weight="700" fill="#f8fafc">Frida<tspan fill="url(#fire)">-Forge</tspan></text>
+    <text x="3" y="42" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#9aa5b0">Intercepta HTTPS de apps Android — <tspan fill="#fbbf24">sem root</tspan>, <tspan fill="#fbbf24">sem instalar CA</tspan></text>
+    <g transform="translate(3,78)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">
       <g><rect x="0" y="-18" width="104" height="28" rx="7" fill="#1f1508" stroke="#7c4a12"/><text x="14" y="1" fill="#fbbf24">no root</text></g>
       <g><rect x="116" y="-18" width="104" height="28" rx="7" fill="#1f1508" stroke="#7c4a12"/><text x="130" y="1" fill="#fbbf24">no CA</text></g>
       <g><rect x="232" y="-18" width="150" height="28" rx="7" fill="#1f1508" stroke="#7c4a12"/><text x="246" y="1" fill="#fbbf24">TLS unpinning</text></g>
